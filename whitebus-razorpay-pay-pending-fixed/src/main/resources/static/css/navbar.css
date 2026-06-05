@@ -1,0 +1,35 @@
+* {
+    font-family: 'Inter', 'Trebuchet MS', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    background: linear-gradient(90deg, #172554, #0f766e);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+    padding: 14px 28px;
+}
+
+.navbar-brand {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0;
+}
+
+.navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.86) !important;
+    font-weight: 700;
+    margin: 0 4px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff !important;
+}
+
+.navbar-nav .nav-item.active .nav-link {
+    color: #ffffff !important;
+}

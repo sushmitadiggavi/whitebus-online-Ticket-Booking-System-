@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<th:block th:insert="~{header.html}"></th:block>
+<title>View Available Buses</title>
+</head>
+<body>
+	<th:block th:insert="~{navbar.html}"></th:block>
+	<th:block th:insert="~{message.html}"></th:block>
+	<div class="page-shell results-shell">
+		<div class="results-summary">
+			<div>
+				<p class="eyebrow">Bus found</p>
+				<h1 th:text="${#lists.size(routes)} + ' available bus(es)'">0 available buses</h1>
+				<p><strong th:text="${from}">From</strong> to <strong th:text="${to}">To</strong>
+					<span th:if="${date != null}"> on <strong th:text="${#temporals.format(date, 'dd MMM yyyy')}">date</strong></span>
+				</p>
+			</div>
+			<a class="secondary-button" href="/book-bus">Change Search</a>
+		</div>
+
+		<div class="route-grid">
+			<article class="route-card" th:each="route:${routes}">
+				<img th:alt="${route.bus.name}" th:src="${route.bus.imageLink}">
+				<div class="route-card-body">
+					<div class="route-title-row">
+						<div>
+							<h2 th:text="${route.bus.name}">Bus Name</h2>
+							<p th:text="${route.bus.regno}">Registration Number</p>
+						</div>
+						<span class="seat-pill" th:text="${route.bus.seat} + ' seats left'">0 seats left</span>
+					</div>
+
+					<div class="tag-row">
+						<span th:text="${route.bus.ac} ? 'AC' : 'Non-AC'">AC</span>
+						<span th:text="${route.bus.sleeper} ? 'Sleeper' : 'Seater'">Seater</span>
+					</div>
+
+					<div class="journey-line">
+						<div>
+							<strong th:text="${from}">From</strong>
+							<th:block th:each="station : ${route.stations}">
+								<span th:if="${station.name == from}" th:text="${station.time}">00:00</span>
+							</th:block>
+						</div>
+						<div class="line"></div>
+						<div>
+							<strong th:text="${to}">To</strong>
+							<th:block th:each="station : ${route.stations}">
+								<span th:if="${station.name == to}" th:text="${station.time}">00:00</span>
+							</th:block>
+						</div>
+					</div>
+
+					<div class="route-details">
+						<div>
+							<span>Fare per seat</span>
+							<strong th:text="'Rs. ' + ${@calculator.calculatePrice(from,to,route)}">Rs.0</strong>
+						</div>
+						<div>
+							<span>Stops covered</span>
+							<strong th:text="${#lists.size(route.stations)}">0</strong>
+						</div>
+					</div>
+
+					<div class="days-row">
+						<span th:if="${route.monday}">Mon</span>
+						<span th:if="${route.tuesday}">Tue</span>
+						<span th:if="${route.wednesday}">Wed</span>
+						<span th:if="${route.thursday}">Thu</span>
+						<span th:if="${route.friday}">Fri</span>
+						<span th:if="${route.saturday}">Sat</span>
+						<span th:if="${route.sunday}">Sun</span>
+					</div>
+
+					<form class="book-form" action="/book-ticket" method="post"
+						th:attr="data-base-fare=${@calculator.calculatePrice(from,to,route)}">
+						<label>
+							Seats
+							<input class="seat-input" type="number" name="seat" value="1" min="1" th:max="${route.bus.seat}">
+						</label>
+						<div class="total-box">
+							<span>Total</span>
+							<strong class="total-price" th:text="'Rs. ' + ${@calculator.calculatePrice(from,to,route)}">Rs.0</strong>
+						</div>
+						<input type="hidden" name="from" th:value="${from}">
+						<input type="hidden" name="to" th:value="${to}">
+						<input type="hidden" name="routeId" th:value="${route.id}">
+						<button class="btn-primary-action" type="submit">Continue Booking</button>
+					</form>
+				</div>
+			</article>
+		</div>
+	</div>
+	<th:block th:insert="~{footer.html}"></th:block>
+	<script>
+		document.querySelectorAll('.book-form').forEach(function(form) {
+			const input = form.querySelector('.seat-input');
+			const total = form.querySelector('.total-price');
+			const fare = Number(form.dataset.baseFare || 0);
+			const updateTotal = function() {
+				total.textContent = 'Rs. ' + (fare * Number(input.value || 1)).toFixed(1);
+			};
+			input.addEventListener('input', updateTotal);
+			updateTotal();
+		});
+	</script>
+</body>
+</html>

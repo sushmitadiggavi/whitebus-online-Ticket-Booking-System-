@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<th:block th:insert="~{header.html}"></th:block>
+<title>WhiteBus - Home</title>
+<link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+	<th:block th:insert="~{navbar.html}"></th:block>
+	<th:block th:insert="~{message.html}"></th:block>
+
+	<section class="hero">
+		<div class="hero-inner">
+			<p class="eyebrow">Karnataka district bus booking</p>
+			<h1>WhiteBus</h1>
+			<p>Search routes, compare buses, check seats, review fare, and complete payment in one clear flow.</p>
+			<div class="hero-search">
+				<div>
+					<span>1</span>
+					<strong>Select route</strong>
+					<small>Choose from and to district</small>
+				</div>
+				<div>
+					<span>2</span>
+					<strong>Pick bus</strong>
+					<small>See seats, time, type, price</small>
+				</div>
+				<div>
+					<span>3</span>
+					<strong>Pay and travel</strong>
+					<small>Review ticket before payment</small>
+				</div>
+			</div>
+			<div class="hero-actions">
+				<a class="primary-link" href="/book-bus">Search Buses</a>
+				<a class="secondary-link" href="/signup">Create Account</a>
+			</div>
+		</div>
+	</section>
+
+	<div class="page-shell">
+		<div class="section-heading">
+			<p class="eyebrow">What is ready</p>
+			<h2>Everything needed after from and to selection</h2>
+		</div>
+		<div class="feature-grid">
+			<div class="feature-card">
+				<h3>Bus Found Status</h3>
+				<p>The result screen shows how many buses matched your route and journey date.</p>
+			</div>
+			<div class="feature-card">
+				<h3>Complete Bus Details</h3>
+				<p>Each bus displays type, registration number, seats left, departure, arrival, and running days.</p>
+			</div>
+			<div class="feature-card">
+				<h3>Price Breakdown</h3>
+				<p>Fare is shown per seat and updated for the selected number of seats before booking.</p>
+			</div>
+		</div>
+	</div>
+
+	<th:block th:insert="~{footer.html}"></th:block>
+</body>
+</html>

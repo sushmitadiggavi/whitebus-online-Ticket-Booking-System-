@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<th:block th:insert="~{header.html}"></th:block>
+<title>WhiteBus - Verify OTP</title>
+<link rel="stylesheet" href="/css/login.css">
+<style>
+    body {
+        background: #f8f9fa;
+    }
+    .otp-container {
+        max-width: 450px;
+        margin: 80px auto;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+    .btn-submit {
+        background: #28a745;
+        color: #fff;
+        font-weight: 600;
+        width: 100%;
+        margin-top: 15px;
+    }
+    .btn-submit:hover {
+        background: #218838;
+        color: #fff;
+    }
+    .otp-display-box {
+        background: #fff3cd;
+        border: 1px solid #ffeeba;
+        color: #856404;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+	<th:block th:insert="~{navbar.html}"></th:block>
+	
+	<div class="container">
+		<div class="otp-container">
+			<h2 class="text-center mb-4 font-weight-bold" style="color: #343a40;">Verify OTP</h2>
+			
+			<!-- Display OTP prominently on screen if email fails -->
+			<div class="otp-display-box" th:if="${session.failMessage}">
+				<span th:text="${session.failMessage}"></span>
+			</div>
+			
+			<div class="alert alert-success text-center" th:if="${session.successMessage}" th:text="${session.successMessage}"></div>
+			<th:block th:text="${@sessionMessageRemover.removeSessionMessage()}"></th:block>
+
+			<form action="/agency/verify-otp" method="post">
+				<div class="form-group">
+					<label for="otp" class="font-weight-bold">Enter the 6-Digit OTP:</label>
+					<input type="number" class="form-control text-center" id="otp" name="otp" placeholder="XXXXXX" required style="font-size: 1.5rem; letter-spacing: 5px; height: 50px;">
+					<input type="hidden" name="id" th:value="${id}">
+				</div>
+				<button type="submit" class="btn btn-submit btn-lg">Verify & Login</button>
+			</form>
+			
+			<div class="text-center mt-4">
+				<a th:href="'/agency/resend-otp/'+${id}" class="btn btn-link text-muted">Didn't get email? Resend OTP</a>
+			</div>
+		</div>
+	</div>
+	
+	<th:block th:insert="~{footer.html}"></th:block>
+</body>
+</html>

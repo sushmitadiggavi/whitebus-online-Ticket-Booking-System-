@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<th:block th:insert="~{header.html}"></th:block>
+<title>View Past Bookings</title>
+</head>
+<body>
+	<th:block th:insert="~{navbar.html}"></th:block>
+	<th:block th:insert="~{message.html}"></th:block>
+	<div class="page-shell">
+		<div class="results-summary">
+			<div>
+				<p class="eyebrow">My trips</p>
+				<h1>Previous bookings</h1>
+				<p th:text="${#lists.size(orders)} + ' booking(s) found'">0 bookings found</p>
+			</div>
+			<a class="secondary-button" href="/book-bus">Book Another Bus</a>
+		</div>
+		<div class="booking-list">
+			<article class="booking-card" th:each="order:${orders}">
+				<div>
+					<h2 th:text="${order.from} + ' to ' + ${order.to}">Route</h2>
+					<p th:text="'Depart ' + ${order.departureTime} + ' | Arrive ' + ${order.arrivalTime}">Timing</p>
+				</div>
+				<div class="ticket-summary compact">
+					<div><span>Amount</span><strong th:text="'Rs. ' + ${order.amount}">Rs.0</strong></div>
+					<div><span>Seats</span><strong th:text="${order.seat}">1</strong></div>
+					<div><span>Order ID</span><strong th:text="${order.orderId}">order</strong></div>
+					<div><span>Payment ID</span><strong th:text="${order.paymentId == null ? 'Pending' : order.paymentId}">payment</strong></div>
+				</div>
+				<a class="btn-primary-action" th:if="${order.paymentId == null}" th:href="@{'/pay-order/' + ${order.id}}">Pay Now</a>
+			</article>
+		</div>
+	</div>
+	<th:block th:insert="~{footer.html}"></th:block>
+</body>
+</html>
